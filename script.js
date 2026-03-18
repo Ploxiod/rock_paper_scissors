@@ -89,7 +89,3 @@ function playGame() {
 }
 
 playGame();
-
-
-
-
