@@ -13,3 +13,83 @@ playRound should increment humanScore or computerScore according to the result
 Create playGame function that keeps track of the score for 5 rounds
 */
 
+
+let computerChoice;
+function getComputerChoice (){
+    computerChoice = Math.random() * 100;
+    computerChoice = Math.floor(computerChoice);
+    if (computerChoice <= 33) {
+        computerChoice = "scissors";
+    }
+    else if (33 < computerChoice && computerChoice <= 66) {
+        computerChoice = "rock";
+    }
+    else {
+        computerChoice = "paper";
+    };
+}
+
+
+let humanChoice
+function getHumanChoice() {
+    humanChoice = prompt("Rock, Paper or Scissors?");
+    humanChoice = humanChoice.toLowerCase();
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+let humanScore = 0;
+let computerScore = 0;
+
+function playRound (humanSelection, computerSelection)  {
+    getHumanChoice();
+    getComputerChoice();
+    if (humanChoice == "rock" && computerChoice == "scissors") {
+        humanScore ++;
+    }
+    else if (humanChoice == "paper" && computerChoice == "rock") {
+        humanScore ++;
+    }
+    else if (humanChoice == "scissors" && computerChoice == "paper") {
+        humanScore ++;
+    }
+    else if (humanChoice == computerChoice) {}
+    else {
+        computerScore ++;
+    }
+}
+
+function playGame() {
+        playRound();
+    console.log(humanChoice);
+    console.log(humanScore);
+    console.log(computerChoice);
+    console.log(computerScore);
+        playRound();
+    console.log(humanChoice);
+    console.log(humanScore);
+    console.log(computerChoice);
+    console.log(computerScore);
+        playRound();
+    console.log(humanChoice);
+    console.log(humanScore);
+    console.log(computerChoice);
+    console.log(computerScore);
+        playRound();
+    console.log(humanChoice);
+    console.log(humanScore);
+    console.log(computerChoice);
+    console.log(computerScore);
+        playRound();
+    console.log(humanChoice);
+    console.log(humanScore);
+    console.log(computerChoice);
+    console.log(computerScore);
+}
+
+playGame();
+
+
+
+
